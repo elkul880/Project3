@@ -1,12 +1,13 @@
 <!DOCTYPE html>
+
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
 <title>Project 3 Essay</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
 <style>
   :root {
     --bg: #ffffff;
@@ -177,217 +178,374 @@
     color: var(--muted);
     font-size: 13px;
   }
+
+  /* ---- essay read-more ---- */
+  .essay.collapsed { position: relative; overflow: hidden; transition: max-height .4s ease; }
+  .essay.collapsed::after {
+    content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 140px;
+    background: linear-gradient(rgba(255,255,255,0), var(--bg)); pointer-events: none;
+  }
+  .read-more {
+    margin-top: 8px; border: 1px solid var(--text); background: var(--text); color: #fff;
+    border-radius: 999px; padding: 11px 20px; font: 600 14px Inter, sans-serif; cursor: pointer;
+  }
+  .read-more:hover { opacity: .85; }
+  .read-more[aria-expanded="true"] { background: #fff; color: var(--text); }
+  .read-more::after { content: " \25BE"; }
+  .read-more[aria-expanded="true"]::after { content: " \25B4"; }
+
+  /* ---- horizontal scroll rows ---- */
+  section[id] { scroll-margin-top: 64px; }
+  section.topic-group { padding-top: 80px; }
+  .slider { margin-top: 40px; }
+  .slider-head { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }
+  .slider-head h3 { margin: 0; }
+  .pos { font-size: 13px; color: var(--muted); }
+  .slider-btns { margin-left: auto; display: flex; gap: 6px; }
+  .slider-btns button {
+    width: 38px; height: 38px; border-radius: 50%; border: 1px solid var(--line); background: #fff;
+    font-size: 16px; cursor: pointer; color: var(--text);
+  }
+  .slider-btns button:hover:not(:disabled) { background: var(--surface); }
+  .slider-btns button:disabled { opacity: .3; cursor: default; }
+  .track {
+    display: flex; gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory;
+    padding: 2px 2px 14px; scrollbar-width: thin;
+  }
+  .track > figure { flex: 0 0 min(340px, 85%); scroll-snap-align: start; }
+  .track > figure.wide { flex-basis: min(540px, 90%); }
+  .track > figure blockquote { max-height: 340px; overflow-y: auto; }
+  .read-more:focus-visible, .slider-btns button:focus-visible, .track:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .essay.collapsed { transition: none; } }
+  /* ---- section intros ---- */
+  .section-intro {
+    max-width: 680px; margin: 20px 0 8px; padding-left: 18px;
+    border-left: 3px solid var(--accent); font-size: 17px; line-height: 1.7; color: var(--text);
+  }
+  /* ---- sticky section indicator ---- */
+  .now { max-height: 0; overflow: hidden; transition: max-height .25s ease; }
+  header.scrolled .now { max-height: 60px; }
+  .now-inner {
+    max-width: 960px; margin: 0 auto; padding: 0 24px 10px;
+    display: flex; align-items: baseline; gap: 10px; font-size: 14px;
+  }
+  .now-label { color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: .08em; }
+  .now-num { color: var(--accent); font-weight: 600; font-size: 13px; }
+  .now-title { font-weight: 600; }
+  .now-next { margin-left: auto; color: var(--muted); font-size: 12px; }
+  .now-track { height: 2px; background: var(--line); }
+  .now-fill { height: 100%; width: 0; background: var(--accent); }
+  nav a.active { background: var(--text); color: #fff; }
+  section[id] { scroll-margin-top: 110px; }
+  @media (max-width: 600px) { .now-next, .now-label { display: none; } }
+  @media (max-width: 600px) { nav { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; width: 100%; } nav::-webkit-scrollbar { display: none; } nav a { flex: 0 0 auto; } .bar { padding-top: 10px; padding-bottom: 8px; gap: 6px; } }
+  @media (prefers-reduced-motion: reduce) { .now { transition: none; } }
 </style>
 </head>
 <body>
-
 <header>
-  <div class="bar">
-    <div class="brand">Project 3</div>
-    <nav>
-      <a href="#essay">Essay</a>
-      <a href="#invisible">Design is Invisible</a>
-      <a href="#manipulation">Manipulation</a>
-      <a href="#responsibility">Responsibility</a>
-    </nav>
-  </div>
-</header>
-
+<div class="bar">
+<div class="brand">Project 3</div>
+<nav>
+<a href="#essay">Essay</a>
+<a href="#invisible">Design is Invisible</a>
+<a href="#manipulation">Manipulation</a>
+<a href="#responsibility">Responsibility</a>
+</nav>
+</div>
+<div aria-live="polite" class="now"><div class="now-inner"><span class="now-label">You’re reading</span><span class="now-num"></span><span class="now-title">Essay</span><span aria-hidden="true" class="now-next"></span></div><div aria-hidden="true" class="now-track"><div class="now-fill"></div></div></div></header>
 <main>
-
 <section id="essay">
-  <div class="hero">
-    <p class="eyebrow">Essay</p>
-    <h1>The ethics of invisible design</h1>
-  </div>
-
-  <div class="essay">
-    <p>Have you ever bought a product over its competitor because of its aesthetic packaging? Or clicked “Accept Cookies” just because it was easier? Design shapes our everyday choices, often in ways we don't consciously notice. Take Google Maps, for example. Why are certain restaurants recommended before others? Who determines what makes a route the “best”? What places or experiences are left out of our recommendations? These choices may seem neutral, but they are determined by the priorities and decisions embedded in the platform's design. What feels like an objective recommendation is actually the result of design choices that influence how we navigate an interface.</p>
-
-    <p>But why are companies interested in influencing our decisions in the first place? In her TED Talk, Sally Woellner states, “Your attention is the most valuable commodity in our modern digital ecosystem… That's why all of these companies are so desperate to get your time and attention. And that's why their designers have been pushed to such extremes to try and keep your attention.” Many digital products thrive on user engagement and attention, and design plays a major role in capturing both. Corporations benefit from keeping users engaged, and designers are often the ones responsible for making that happen. This is why it's important for designers to have their own moral code to follow, especially when business goals may not always align with what's best for the user. As my classmate Charitaa said, “A product has 2 value propositions, one from the angle of the consumer as well as from the angle of the investor/business. Like what problem does this solve? How does it make their lives better? Will they see value in the pricing? Versus: Can we charge more for it/how much are they willing to pay for it? Can it create brand loyalty? Can it differentiate us from our competitors? I think this also goes into the ethics of designing a bit and what you/who you really want your product to serve.” I believe it is possible to meet these two angles, as long as the designer is informed of any negative consequences for the consumers, and avoids any problematic decisions.</p>
-
-    <p>Good design is often described as invisible. As stated in Apple's “Design Principles,” “Stay out of the way. People use your product to get things done… The best designs are unobtrusive and present when people need them.” An interface should feel intuitive and almost like second nature to the user, making it easy and enjoyable to use. However, this invisibility can also come with consequences. The same design decisions that make an experience seamless can be used for better or for worse. For example, dark patterns are deceptive UX and UI tactics used to trick or manipulate people into making decisions they might not otherwise make. A common example is subscription cancellation, where a user can sign up for a free trial with just one click but has to navigate through several pages and prompts to cancel it. What may seem like a simple interface could actually be designed to encourage certain actions while discouraging others. When manipulation is disguised within a design, users may not recognize how their decisions are being influenced, making the designer's ethical responsibility even more significant.</p>
-
-    <p>So, how can designers be more ethically responsible in the decisions they make? Research is a large part of that. According to Erika Hall in “A Design Research Framework,” “Design is the application of intention, and you are only as intentional as you are informed.” Research shouldn't just be treated as a requirement or another step in the design process. It should be done to truly understand what is being designed, who it affects, and the potential problems that may come with it. Without this understanding, designers risk making uninformed decisions that could contribute to existing problems or create new ones. Hall also explains that While designers may not be able to predict every outcome, taking the time to research and question their choices can help them become more aware of the impact their work may have.</p>
-
-    <p>Ultimately, design subtly shapes how people think and what they believe, and because that influence often goes unnoticed, the burden of ethics falls on the designer. It's important for designers to recognize this responsibility as they navigate the industry, especially when balancing the needs of users with the goals of businesses. Without this awareness, ethical considerations can easily become secondary to engagement, profit, or innovation. As Charitaa mentioned in my class, “we owe it to the users, clients, our own moral code to try to determine the full extent of impact we could reach through our designs.” At the end of the day, being a responsible designer isn't just about creating something that looks good or works well. It's about understanding why we're creating it, who it serves, and how it might shape the people using it.</p>
-  </div>
+<div class="hero">
+<p class="eyebrow">Essay</p>
+<h1>The ethics of invisible design</h1>
+</div>
+<div class="essay" id="essay-text">
+<p>Have you ever bought a product over its competitor because of its aesthetic packaging? Or clicked “Accept Cookies” just because it was easier? Design shapes our everyday choices, often in ways we don't consciously notice. Take Google Maps, for example. Why are certain restaurants recommended before others? Who determines what makes a route the “best”? What places or experiences are left out of our recommendations? These choices may seem neutral, but they are determined by the priorities and decisions embedded in the platform's design. What feels like an objective recommendation is actually the result of design choices that influence how we navigate an interface.</p>
+<p>But why are companies interested in influencing our decisions in the first place? In her TED Talk, Sally Woellner states, “Your attention is the most valuable commodity in our modern digital ecosystem… That's why all of these companies are so desperate to get your time and attention. And that's why their designers have been pushed to such extremes to try and keep your attention.” Many digital products thrive on user engagement and attention, and design plays a major role in capturing both. Corporations benefit from keeping users engaged, and designers are often the ones responsible for making that happen. This is why it's important for designers to have their own moral code to follow, especially when business goals may not always align with what's best for the user. As my classmate Charitaa said, “A product has 2 value propositions, one from the angle of the consumer as well as from the angle of the investor/business. Like what problem does this solve? How does it make their lives better? Will they see value in the pricing? Versus: Can we charge more for it/how much are they willing to pay for it? Can it create brand loyalty? Can it differentiate us from our competitors? I think this also goes into the ethics of designing a bit and what you/who you really want your product to serve.” I believe it is possible to meet these two angles, as long as the designer is informed of any negative consequences for the consumers, and avoids any problematic decisions.</p>
+<p>Good design is often described as invisible. As stated in Apple's “Design Principles,” “Stay out of the way. People use your product to get things done… The best designs are unobtrusive and present when people need them.” An interface should feel intuitive and almost like second nature to the user, making it easy and enjoyable to use. However, this invisibility can also come with consequences. The same design decisions that make an experience seamless can be used for better or for worse. For example, dark patterns are deceptive UX and UI tactics used to trick or manipulate people into making decisions they might not otherwise make. A common example is subscription cancellation, where a user can sign up for a free trial with just one click but has to navigate through several pages and prompts to cancel it. What may seem like a simple interface could actually be designed to encourage certain actions while discouraging others. When manipulation is disguised within a design, users may not recognize how their decisions are being influenced, making the designer's ethical responsibility even more significant.</p>
+<p>So, how can designers be more ethically responsible in the decisions they make? Research is a large part of that. According to Erika Hall in “A Design Research Framework,” “Design is the application of intention, and you are only as intentional as you are informed.” Research shouldn't just be treated as a requirement or another step in the design process. It should be done to truly understand what is being designed, who it affects, and the potential problems that may come with it. Without this understanding, designers risk making uninformed decisions that could contribute to existing problems or create new ones. Hall also explains that While designers may not be able to predict every outcome, taking the time to research and question their choices can help them become more aware of the impact their work may have.</p>
+<p>Ultimately, design subtly shapes how people think and what they believe, and because that influence often goes unnoticed, the burden of ethics falls on the designer. It's important for designers to recognize this responsibility as they navigate the industry, especially when balancing the needs of users with the goals of businesses. Without this awareness, ethical considerations can easily become secondary to engagement, profit, or innovation. As Charitaa mentioned in my class, “we owe it to the users, clients, our own moral code to try to determine the full extent of impact we could reach through our designs.” At the end of the day, being a responsible designer isn't just about creating something that looks good or works well. It's about understanding why we're creating it, who it serves, and how it might shape the people using it.</p>
+</div><button aria-controls="essay-text" aria-expanded="false" class="read-more" hidden="" type="button">Read the full essay</button>
 </section>
-
 <!-- ================= DESIGN IS INVISIBLE ================= -->
 <section class="topic-group" id="invisible">
-  <p class="eyebrow">01</p>
-  <h2>Design is Invisible</h2>
-  <p class="count">6 excerpts · 3 responses</p>
-
-  <h3>Reading Excerpts</h3>
-  <div class="grid">
-    <figure class="quote">
-      <blockquote>An ideal door is one that as I walk up to it and walk through it I'm not even aware that I had opened the door.</blockquote>
-      <figcaption>Smithies Design, "The Norman Door It's Not You Bad Doors Are Everywhere," YouTube, May 3, 2018, <a href="https://www.youtube.com/watch?v=fxT_Tdt8Q74">youtube.com/watch?v=fxT_Tdt8Q74</a></figcaption>
-    </figure>
-    <figure class="quote">
-      <blockquote>The human is permanently suspended between being the cause and effect, between designing living systems and being designed by them.</blockquote>
-      <figcaption>Colomina, Beatriz, and Mark Wigley. 2017. "Are We Human?" Lars Müller Publishers.</figcaption>
-    </figure>
-    <figure class="quote">
-      <blockquote>How can we predict intent based on context? Executing well on details like these makes products feel like a natural extension of ourselves.</blockquote>
-      <figcaption>Freiberg, Rauno. 2023. "Invisible Details of Interaction Design." Every.To, July 17. <a href="https://every.to/p/invisible-details-of-interaction-design">every.to/p/invisible-details-of-interaction-design</a></figcaption>
-    </figure>
-    <figure class="quote">
-      <blockquote>Today, people increasingly see their devices not as tools, but as extensions of themselves. Expressive interfaces have an emotional impact, fostering connection by evoking a feeling or mood through visual design and interaction.</blockquote>
-      <figcaption>Google, "Material," <a href="https://m3.material.io/blog/building-with-m3-expressive">m3.material.io/blog/building-with-m3-expressive</a></figcaption>
-    </figure>
-    <figure class="quote">
-      <blockquote>Stay out of the way. People use your product to get things done… The best designs are unobtrusive and present when people need them.</blockquote>
-      <figcaption>Apple. "Design Principles." Human Interface Guidelines. <a href="https://developer.apple.com/design/human-interface-guidelines/design-principles">developer.apple.com/design/human-interface-guidelines/design-principles</a></figcaption>
-    </figure>
-    <figure class="quote">
-      <blockquote>In the words often attributed to Marshall McLuhan (but more properly ascribed to Winston Churchill): 'we shape our tools, and thereafter our tools shape us.'</blockquote>
-      <figcaption>Bridle, James. Ways of Being: Animals, Plants, Machines: The Search for a Planetary Intelligence.</figcaption>
-    </figure>
-  </div>
-
-  <h3>Responses</h3>
-  <div class="grid">
-    <figure class="quote response">
-      <blockquote>We shape the space that in turn shapes us. So, while designing a fast food restaurant, I used bold shades of red because I didn't want people to get too comfortable/relaxed… It's not just a simple physical property, in design it's a visual language and we as designers can shape the language.</blockquote>
-      <figcaption><div class="who"><div class="avatar">CB</div><div><strong>Charitaa Bagry</strong><span>Week 2</span></div></div></figcaption>
-    </figure>
-    <figure class="quote response">
-      <blockquote>I thought this was interesting because it made me realize that you can't necessarily avoid existing meanings, you can only be more intentional about how you use or move away from them.</blockquote>
-      <figcaption><div class="who"><div class="avatar">CL</div><div><strong>Crystal Lam</strong><span>Week 2</span></div></div></figcaption>
-    </figure>
-    <figure class="quote response">
-      <blockquote>It made me think about how visual simplicity can sometimes come at the expense of context, and that the interface that looks 'cleaner' isn't necessarily the one that feels easiest to use and even though something more simple aligns with western conventions (and design guidelines), I don't always prefer it despite having grown up here.</blockquote>
-      <figcaption><div class="who"><div class="avatar">CL</div><div><strong>Crystal Lam</strong><span>Week 5</span></div></div></figcaption>
-    </figure>
-  </div>
+<p class="eyebrow">01</p>
+<h2>Design is Invisible</h2>
+<p class="count">6 excerpts · 3 responses</p><p class="section-intro">My essay opens by asking why Google Maps recommends some places over others, and the excerpts here explain why questions like that are so easy to miss: good design is meant to disappear. Apple’s principle to “stay out of the way” and the ideal door you walk through without noticing both describe interfaces we use without a second thought. That invisibility is what makes design feel effortless, but it is also what lets its influence go unquestioned. The readings about tools shaping their users remind me that the more natural a design feels, the more quietly it shapes what we do.</p>
+<div class="slider"><div class="slider-head"><h3>Reading Excerpts</h3><span aria-live="polite" class="pos">6 total</span><div class="slider-btns"><button aria-label="Previous: Reading Excerpts" class="prev" type="button">←</button><button aria-label="Next: Reading Excerpts" class="next" type="button">→</button></div></div><div aria-label="Reading Excerpts" class="track" role="region" tabindex="0">
+<figure class="quote">
+<blockquote>An ideal door is one that as I walk up to it and walk through it I'm not even aware that I had opened the door.</blockquote>
+<figcaption>Smithies Design, "The Norman Door It's Not You Bad Doors Are Everywhere," YouTube, May 3, 2018, <a href="https://www.youtube.com/watch?v=fxT_Tdt8Q74">youtube.com/watch?v=fxT_Tdt8Q74</a></figcaption>
+</figure>
+<figure class="quote">
+<blockquote>The human is permanently suspended between being the cause and effect, between designing living systems and being designed by them.</blockquote>
+<figcaption>Colomina, Beatriz, and Mark Wigley. 2017. "Are We Human?" Lars Müller Publishers.</figcaption>
+</figure>
+<figure class="quote">
+<blockquote>How can we predict intent based on context? Executing well on details like these makes products feel like a natural extension of ourselves.</blockquote>
+<figcaption>Freiberg, Rauno. 2023. "Invisible Details of Interaction Design." Every.To, July 17. <a href="https://every.to/p/invisible-details-of-interaction-design">every.to/p/invisible-details-of-interaction-design</a></figcaption>
+</figure>
+<figure class="quote">
+<blockquote>Today, people increasingly see their devices not as tools, but as extensions of themselves. Expressive interfaces have an emotional impact, fostering connection by evoking a feeling or mood through visual design and interaction.</blockquote>
+<figcaption>Google, "Material," <a href="https://m3.material.io/blog/building-with-m3-expressive">m3.material.io/blog/building-with-m3-expressive</a></figcaption>
+</figure>
+<figure class="quote">
+<blockquote>Stay out of the way. People use your product to get things done… The best designs are unobtrusive and present when people need them.</blockquote>
+<figcaption>Apple. "Design Principles." Human Interface Guidelines. <a href="https://developer.apple.com/design/human-interface-guidelines/design-principles">developer.apple.com/design/human-interface-guidelines/design-principles</a></figcaption>
+</figure>
+<figure class="quote">
+<blockquote>In the words often attributed to Marshall McLuhan (but more properly ascribed to Winston Churchill): 'we shape our tools, and thereafter our tools shape us.'</blockquote>
+<figcaption>Bridle, James. Ways of Being: Animals, Plants, Machines: The Search for a Planetary Intelligence.</figcaption>
+</figure>
+</div></div>
+<div class="slider"><div class="slider-head"><h3>Responses</h3><span aria-live="polite" class="pos">3 total</span><div class="slider-btns"><button aria-label="Previous: Responses" class="prev" type="button">←</button><button aria-label="Next: Responses" class="next" type="button">→</button></div></div><div aria-label="Responses" class="track" role="region" tabindex="0">
+<figure class="quote response">
+<blockquote>We shape the space that in turn shapes us. So, while designing a fast food restaurant, I used bold shades of red because I didn't want people to get too comfortable/relaxed… It's not just a simple physical property, in design it's a visual language and we as designers can shape the language.</blockquote>
+<figcaption><div class="who"><div class="avatar">CB</div><div><strong>Charitaa Bagry</strong><span>Week 2</span></div></div></figcaption>
+</figure>
+<figure class="quote response">
+<blockquote>I thought this was interesting because it made me realize that you can't necessarily avoid existing meanings, you can only be more intentional about how you use or move away from them.</blockquote>
+<figcaption><div class="who"><div class="avatar">CL</div><div><strong>Crystal Lam</strong><span>Week 2</span></div></div></figcaption>
+</figure>
+<figure class="quote response">
+<blockquote>It made me think about how visual simplicity can sometimes come at the expense of context, and that the interface that looks 'cleaner' isn't necessarily the one that feels easiest to use and even though something more simple aligns with western conventions (and design guidelines), I don't always prefer it despite having grown up here.</blockquote>
+<figcaption><div class="who"><div class="avatar">CL</div><div><strong>Crystal Lam</strong><span>Week 5</span></div></div></figcaption>
+</figure>
+</div></div>
 </section>
-
 <!-- ================= MANIPULATION ================= -->
 <section class="topic-group" id="manipulation">
-  <p class="eyebrow">02</p>
-  <h2>Manipulation &amp; Consequences</h2>
-  <p class="count">4 excerpts · 8 responses</p>
-
-  <h3>Reading Excerpts</h3>
-  <div class="grid">
-    <figure class="quote">
-      <blockquote>Your attention is the most valuable commodity in our modern digital ecosystem… That's why all of these companies are so desperate to get your time and attention. And that's why their designers have been pushed to such extremes to try and keep your attention.</blockquote>
-      <figcaption>Sally Woellner, "Dark Patterns: How Design Seeks to Control Us," TED, 2020, <a href="https://www.ted.com/talks/sally_woellner_dark_patterns_how_design_seeks_to_control_us">ted.com/talks/sally_woellner_dark_patterns_how_design_seeks_to_control_us</a></figcaption>
-    </figure>
-    <figure class="quote">
-      <blockquote>In fact, I don't believe we can do anything at all without side effects–also known as unintended consequences. Those consequences may be beneficial or harmful… but the consequences are always there.</blockquote>
-      <figcaption>Octavia E. Butler, "A Few Rules for Predicting the Future," Common Good Collective, May 7, 2020, <a href="https://commongood.cc/reader/a-few-rules-for-predicting-the-future-by-octavia-e-butler/">commongood.cc/reader/a-few-rules-for-predicting-the-future-by-octavia-e-butler</a></figcaption>
-    </figure>
-    <figure class="quote">
-      <blockquote>The people designing the planes of tomorrow got so caught up in the technology that they forgot to ask the very important question, “what are we building this for?”</blockquote>
-      <figcaption>Maciej Ceglowski, “Web Design: The First 100 Years,” Idle Words, September 9, 2014</figcaption>
-    </figure>
-    <figure class="quote">
-      <blockquote>Focusing on 'the user' exclusively is an easy way to forget about the wider context around that user. And that's how you get ants, and a lot of otherwise well-meaning designers participating in unsustainable and unethical businesses. Word choice matters. Design is the application of intention, and you are only as intentional as you are informed.</blockquote>
-      <figcaption>Hall, Erika. "A Design Research Framework." Mule Design. <a href="https://www.muledesign.com/blog/design-research-framework">muledesign.com/blog/design-research-framework</a></figcaption>
-    </figure>
-  </div>
-
-  <h3>Responses</h3>
-  <div class="grid">
-    <figure class="quote response">
-      <blockquote>I think this is very much true and would like to point out the price we pay to have for this convenience. I believe that especially most of today's algorithms are the main driver of the rising polarisation of our world.</blockquote>
-      <figcaption><div class="who"><div class="avatar">F</div><div><strong>Felix</strong><span>Week 3</span></div></div></figcaption>
-    </figure>
-    <figure class="quote response">
-      <blockquote>As a user of Chinese apps like Temu and Shein, I've always been curious about why they have so much content and endless pop-ups… However, it also makes sense that this is a deliberate design tactic to keep users on the app longer and encourage extra purchases.</blockquote>
-      <figcaption><div class="who"><div class="avatar">CO</div><div><strong>Claire Ok</strong><span>Week 5</span></div></div></figcaption>
-    </figure>
-    <figure class="quote response">
-      <blockquote>Not everything actually helps the everyday experience better. Sometimes it feels like the product needs to look like its evolving even if the core experience doesn't require any advancement… I feel that it's lost its essence in designing itself for sale.</blockquote>
-      <figcaption><div class="who"><div class="avatar">CB</div><div><strong>Charitaa Bagry</strong><span>Week 5</span></div></div></figcaption>
-    </figure>
-    <figure class="quote response">
-      <blockquote>I don't think people will ever be fully comfortable with 24/7 recording, but they'll get used to it, since social media, devices like Meta glasses… and everyday things like recorded Zoom meetings have already made being filmed feel normal (even if its not really considered okay).</blockquote>
-      <figcaption><div class="who"><div class="avatar">CL</div><div><strong>Crystal Lam</strong><span>Week 7</span></div></div></figcaption>
-    </figure>
-    <figure class="quote response">
-      <blockquote>Also, if we rely on AI for everything, we may become less independent and stop thinking for ourselves. If people always let AI do the thinking and solving for them, our ability to think creatively and critically could become weaker.</blockquote>
-      <figcaption><div class="who"><div class="avatar">FL</div><div><strong>Fan Lin</strong><span>Week 7</span></div></div></figcaption>
-    </figure>
-    <figure class="quote response">
-      <blockquote>This made me think about how much design shapes our world and more importantly our individual choices. Despite our unique views, values, perspectives we are so easily swayed and influenced… What started as an aesthetic trend, led to the introduction of a life altering addiction.</blockquote>
-      <figcaption><div class="who"><div class="avatar">CB</div><div><strong>Charitaa Bagry</strong><span>Week 1</span></div></div></figcaption>
-    </figure>
-    <figure class="quote response wide">
-      <blockquote>Juliette gave the example of Adobe with its multitude of features. And Valarie spoke about how technology has not grown on an exponential curve as we might have expected. Instead, we're adding more features that are saturating and bloating the interface. This made me think about Apple and the annual release of new features and updates. Not everything actually helps the everyday experience better. Sometimes it feels like the product needs to look like its evolving even if the core experience doesn't require any advancement. Instagram is another example I thought of that had a niche and an objective and has now overloaded its platform with reels, stories, recommendations, ads, shopping, and more AI driven content. I feel that it's lost its essence in designing itself for sale.</blockquote>
-      <figcaption><div class="who"><div class="avatar">C</div><div><strong>Charitaa</strong><span>Week 5</span></div></div></figcaption>
-    </figure>
-    <figure class="quote response wide">
-      <blockquote>I found it interesting how another students connected the Nazis’ use of design to the responsibility designers have today, especially how much influence design can have on people and their actions. Relating to the excerpt I chose for today about side effects of medication in relation to unintended consequences, I had a similar thought to how this article from 26 years ago that touches on events from decades before relates to design as it currently stands. I think designers hold a lot of power in the outcome for users since a wrong or missing button can deter a user from accessing a potentially life changing tool in the same way that it can invite a completely new audience to use a website if its easy to use and helpful in delivering a solution. It also made me think about how the same design skills that can be used to create something helpful can also be used to influence, manipulate, or potentially harm people depending on the intention behind them.Coming from a marketing and responsible business background, I pushed myself to explore this program to have more control over what I create, but I recognize that I also need to consider the broader implications of my choices and what I create and potential unintended outcomes.</blockquote>
-      <figcaption><div class="who"><div class="avatar">CL</div><div><strong>Crystal Lam</strong><span>Week 1</span></div></div></figcaption>
-    </figure>
-  </div>
+<p class="eyebrow">02</p>
+<h2>Manipulation &amp; Consequences</h2>
+<p class="count">4 excerpts · 8 responses</p><p class="section-intro">This section connects to the middle of my essay, where I ask why companies want to influence our decisions in the first place. Woellner’s point that attention is a commodity explains the motive, and dark patterns like the subscription that takes one click to start and several pages to cancel show the method. Butler and Ceglowski add that harm is not always intentional. It can come from side effects no one planned for, or from building something without asking what it is for. My classmates’ responses, from endless pop-ups on shopping apps to algorithms driving polarization, show these consequences in products we use every day.</p>
+<div class="slider"><div class="slider-head"><h3>Reading Excerpts</h3><span aria-live="polite" class="pos">4 total</span><div class="slider-btns"><button aria-label="Previous: Reading Excerpts" class="prev" type="button">←</button><button aria-label="Next: Reading Excerpts" class="next" type="button">→</button></div></div><div aria-label="Reading Excerpts" class="track" role="region" tabindex="0">
+<figure class="quote">
+<blockquote>Your attention is the most valuable commodity in our modern digital ecosystem… That's why all of these companies are so desperate to get your time and attention. And that's why their designers have been pushed to such extremes to try and keep your attention.</blockquote>
+<figcaption>Sally Woellner, "Dark Patterns: How Design Seeks to Control Us," TED, 2020, <a href="https://www.ted.com/talks/sally_woellner_dark_patterns_how_design_seeks_to_control_us">ted.com/talks/sally_woellner_dark_patterns_how_design_seeks_to_control_us</a></figcaption>
+</figure>
+<figure class="quote">
+<blockquote>In fact, I don't believe we can do anything at all without side effects–also known as unintended consequences. Those consequences may be beneficial or harmful… but the consequences are always there.</blockquote>
+<figcaption>Octavia E. Butler, "A Few Rules for Predicting the Future," Common Good Collective, May 7, 2020, <a href="https://commongood.cc/reader/a-few-rules-for-predicting-the-future-by-octavia-e-butler/">commongood.cc/reader/a-few-rules-for-predicting-the-future-by-octavia-e-butler</a></figcaption>
+</figure>
+<figure class="quote">
+<blockquote>The people designing the planes of tomorrow got so caught up in the technology that they forgot to ask the very important question, “what are we building this for?”</blockquote>
+<figcaption>Maciej Ceglowski, “Web Design: The First 100 Years,” Idle Words, September 9, 2014</figcaption>
+</figure>
+<figure class="quote">
+<blockquote>Focusing on 'the user' exclusively is an easy way to forget about the wider context around that user. And that's how you get ants, and a lot of otherwise well-meaning designers participating in unsustainable and unethical businesses. Word choice matters. Design is the application of intention, and you are only as intentional as you are informed.</blockquote>
+<figcaption>Hall, Erika. "A Design Research Framework." Mule Design. <a href="https://www.muledesign.com/blog/design-research-framework">muledesign.com/blog/design-research-framework</a></figcaption>
+</figure>
+</div></div>
+<div class="slider"><div class="slider-head"><h3>Responses</h3><span aria-live="polite" class="pos">8 total</span><div class="slider-btns"><button aria-label="Previous: Responses" class="prev" type="button">←</button><button aria-label="Next: Responses" class="next" type="button">→</button></div></div><div aria-label="Responses" class="track" role="region" tabindex="0">
+<figure class="quote response">
+<blockquote>I think this is very much true and would like to point out the price we pay to have for this convenience. I believe that especially most of today's algorithms are the main driver of the rising polarisation of our world.</blockquote>
+<figcaption><div class="who"><div class="avatar">F</div><div><strong>Felix</strong><span>Week 3</span></div></div></figcaption>
+</figure>
+<figure class="quote response">
+<blockquote>As a user of Chinese apps like Temu and Shein, I've always been curious about why they have so much content and endless pop-ups… However, it also makes sense that this is a deliberate design tactic to keep users on the app longer and encourage extra purchases.</blockquote>
+<figcaption><div class="who"><div class="avatar">CO</div><div><strong>Claire Ok</strong><span>Week 5</span></div></div></figcaption>
+</figure>
+<figure class="quote response">
+<blockquote>Not everything actually helps the everyday experience better. Sometimes it feels like the product needs to look like its evolving even if the core experience doesn't require any advancement… I feel that it's lost its essence in designing itself for sale.</blockquote>
+<figcaption><div class="who"><div class="avatar">CB</div><div><strong>Charitaa Bagry</strong><span>Week 5</span></div></div></figcaption>
+</figure>
+<figure class="quote response">
+<blockquote>I don't think people will ever be fully comfortable with 24/7 recording, but they'll get used to it, since social media, devices like Meta glasses… and everyday things like recorded Zoom meetings have already made being filmed feel normal (even if its not really considered okay).</blockquote>
+<figcaption><div class="who"><div class="avatar">CL</div><div><strong>Crystal Lam</strong><span>Week 7</span></div></div></figcaption>
+</figure>
+<figure class="quote response">
+<blockquote>Also, if we rely on AI for everything, we may become less independent and stop thinking for ourselves. If people always let AI do the thinking and solving for them, our ability to think creatively and critically could become weaker.</blockquote>
+<figcaption><div class="who"><div class="avatar">FL</div><div><strong>Fan Lin</strong><span>Week 7</span></div></div></figcaption>
+</figure>
+<figure class="quote response">
+<blockquote>This made me think about how much design shapes our world and more importantly our individual choices. Despite our unique views, values, perspectives we are so easily swayed and influenced… What started as an aesthetic trend, led to the introduction of a life altering addiction.</blockquote>
+<figcaption><div class="who"><div class="avatar">CB</div><div><strong>Charitaa Bagry</strong><span>Week 1</span></div></div></figcaption>
+</figure>
+<figure class="quote response wide">
+<blockquote>Juliette gave the example of Adobe with its multitude of features. And Valarie spoke about how technology has not grown on an exponential curve as we might have expected. Instead, we're adding more features that are saturating and bloating the interface. This made me think about Apple and the annual release of new features and updates. Not everything actually helps the everyday experience better. Sometimes it feels like the product needs to look like its evolving even if the core experience doesn't require any advancement. Instagram is another example I thought of that had a niche and an objective and has now overloaded its platform with reels, stories, recommendations, ads, shopping, and more AI driven content. I feel that it's lost its essence in designing itself for sale.</blockquote>
+<figcaption><div class="who"><div class="avatar">C</div><div><strong>Charitaa</strong><span>Week 5</span></div></div></figcaption>
+</figure>
+<figure class="quote response wide">
+<blockquote>I found it interesting how another students connected the Nazis’ use of design to the responsibility designers have today, especially how much influence design can have on people and their actions. Relating to the excerpt I chose for today about side effects of medication in relation to unintended consequences, I had a similar thought to how this article from 26 years ago that touches on events from decades before relates to design as it currently stands. I think designers hold a lot of power in the outcome for users since a wrong or missing button can deter a user from accessing a potentially life changing tool in the same way that it can invite a completely new audience to use a website if its easy to use and helpful in delivering a solution. It also made me think about how the same design skills that can be used to create something helpful can also be used to influence, manipulate, or potentially harm people depending on the intention behind them.Coming from a marketing and responsible business background, I pushed myself to explore this program to have more control over what I create, but I recognize that I also need to consider the broader implications of my choices and what I create and potential unintended outcomes.</blockquote>
+<figcaption><div class="who"><div class="avatar">CL</div><div><strong>Crystal Lam</strong><span>Week 1</span></div></div></figcaption>
+</figure>
+</div></div>
 </section>
-
 <!-- ================= RESPONSIBILITY ================= -->
 <section class="topic-group" id="responsibility">
-  <p class="eyebrow">03</p>
-  <h2>Designer Responsibility</h2>
-  <p class="count">5 excerpts · 4 responses</p>
-
-  <h3>Reading Excerpts</h3>
-  <div class="grid">
-    <figure class="quote">
-      <blockquote>Graphic designers act as intermediaries.</blockquote>
-      <figcaption>Karel Martens, “What Design Means for Me,” in Printed Matter, ed. Robin Kinross, Jaap van Triest, and Karel Martens (London: Hyphen Press, 1996).</figcaption>
-    </figure>
-    <figure class="quote">
-      <blockquote>I have learned that visual communication comes in many flavors, none of which are exempt from ideology.</blockquote>
-      <figcaption>Pater, Ruben. "The Politics of Design: A (Not So) Global Manual for Visual Communication."</figcaption>
-    </figure>
-    <figure class="quote">
-      <blockquote>When I say design research I mean asking and answering questions in a systematic way in order to make more intentional and informed decisions about planning and creating new things and ways of doing things.</blockquote>
-      <figcaption>“A Few Rules for Predicting the Future by Octavia E. Butler.” Common Good Collective, May 7, 2020. <a href="https://commongood.cc/reader/a-few-rules-for-predicting-the-future-by-octavia-e-butler/">commongood.cc/reader/a-few-rules-for-predicting-the-future-by-octavia-e-butler</a></figcaption>
-    </figure>
-    <figure class="quote">
-      <blockquote>The content of the message has to come over, but the way in which this happens — the melody — is important, not least because in itself it carries communicative value. It is through form that content comes to us.</blockquote>
-      <figcaption>Martens, Karel. "What Design Means for Me." February 1990.</figcaption>
-    </figure>
-    <figure class="quote wide">
-      <blockquote>Further, the designer should see the import of the job and be alert to those to whom it is directed, to come to the right choices. Because – like much in life – designing is making choices. Choices from an often large number of possibilities and in the light of an analysis of the job and an idea of the audience. Yet even after this selection there are sufficient possibilities remaining to establish uncertainty. Each choice always shuts out other possibilities. This process of choices has to continue until there remain the essential ingredients, which for the designer at that moment, for that purpose, are essential in coming to the final form.</blockquote>
-      <figcaption>Martens, 1990</figcaption>
-    </figure>
-  </div>
-
-  <h3>Responses</h3>
-  <div class="grid">
-    <figure class="quote response">
-      <blockquote>You can't foresee all the outcomes… But the larger implications of how we may reshape the people using our design along with accurately analyzing systemic feedback loops, are far too complex to predict beforehand… That being said ethically, yes, we owe it to the users, clients, our own moral code to TRY to determine the full extent of impact we could reach through our designs.</blockquote>
-      <figcaption><div class="who"><div class="avatar">CB</div><div><strong>Charitaa Bagry</strong><span>Week 3</span></div></div></figcaption>
-    </figure>
-    <figure class="quote response">
-      <blockquote>This talk made me realize that, as designers entering the workforce, we might be the ones who shape what this new way of designing will look like. We are not just designing for the world as it is today, but helping build the way people will interact with technology and with each other in the future.</blockquote>
-      <figcaption><div class="who"><div class="avatar">AZ</div><div><strong>Andrea Zeidan</strong><span>Week 7</span></div></div></figcaption>
-    </figure>
-    <figure class="quote response">
-      <blockquote>I fully agree that we always must be aware that design decisions might lead to unintentional consequences and we must do our best to educate ourselves.</blockquote>
-      <figcaption><div class="who"><div class="avatar">F</div><div><strong>Felix</strong><span>Week 1</span></div></div></figcaption>
-    </figure>
-    <figure class="quote response wide">
-      <blockquote>I think this shone light on a really important perspective I had not yet considered. A product has 2 value propositions, one from the angle of the consumer as well as from the angle of the investor/business. Like what problem does this solve? How does it make their lives better? Will they see value in the pricing? VS Can we charge more for it/how much are they willing to pay for it? Can it create brand loyalty? Can it differentiate us from our competitors?<br><br>I think this also goes into the ethics of designing a bit and what you/who you really want your product to serve.<br><br>So, if I release a product, it can be viewed in 3 completely different ways.
+<p class="eyebrow">03</p>
+<h2>Designer Responsibility</h2>
+<p class="count">5 excerpts · 4 responses</p><p class="section-intro">My essay ends by arguing that because design’s influence often goes unnoticed, the responsibility falls on the designer. These excerpts describe what that responsibility looks like in practice. Martens frames designers as intermediaries whose every choice shuts out other possibilities, and Pater reminds us that no form of visual communication is free of ideology. The excerpt on design research echoes the idea at the center of my conclusion: we are only as intentional as we are informed. As Charitaa put it, we may not be able to predict every outcome, but we owe it to the people we design for to try.</p>
+<div class="slider"><div class="slider-head"><h3>Reading Excerpts</h3><span aria-live="polite" class="pos">5 total</span><div class="slider-btns"><button aria-label="Previous: Reading Excerpts" class="prev" type="button">←</button><button aria-label="Next: Reading Excerpts" class="next" type="button">→</button></div></div><div aria-label="Reading Excerpts" class="track" role="region" tabindex="0">
+<figure class="quote">
+<blockquote>Graphic designers act as intermediaries.</blockquote>
+<figcaption>Karel Martens, “What Design Means for Me,” in Printed Matter, ed. Robin Kinross, Jaap van Triest, and Karel Martens (London: Hyphen Press, 1996).</figcaption>
+</figure>
+<figure class="quote">
+<blockquote>I have learned that visual communication comes in many flavors, none of which are exempt from ideology.</blockquote>
+<figcaption>Pater, Ruben. "The Politics of Design: A (Not So) Global Manual for Visual Communication."</figcaption>
+</figure>
+<figure class="quote">
+<blockquote>When I say design research I mean asking and answering questions in a systematic way in order to make more intentional and informed decisions about planning and creating new things and ways of doing things.</blockquote>
+<figcaption>“A Few Rules for Predicting the Future by Octavia E. Butler.” Common Good Collective, May 7, 2020. <a href="https://commongood.cc/reader/a-few-rules-for-predicting-the-future-by-octavia-e-butler/">commongood.cc/reader/a-few-rules-for-predicting-the-future-by-octavia-e-butler</a></figcaption>
+</figure>
+<figure class="quote">
+<blockquote>The content of the message has to come over, but the way in which this happens — the melody — is important, not least because in itself it carries communicative value. It is through form that content comes to us.</blockquote>
+<figcaption>Martens, Karel. "What Design Means for Me." February 1990.</figcaption>
+</figure>
+<figure class="quote wide">
+<blockquote>Further, the designer should see the import of the job and be alert to those to whom it is directed, to come to the right choices. Because – like much in life – designing is making choices. Choices from an often large number of possibilities and in the light of an analysis of the job and an idea of the audience. Yet even after this selection there are sufficient possibilities remaining to establish uncertainty. Each choice always shuts out other possibilities. This process of choices has to continue until there remain the essential ingredients, which for the designer at that moment, for that purpose, are essential in coming to the final form.</blockquote>
+<figcaption>Martens, 1990</figcaption>
+</figure>
+</div></div>
+<div class="slider"><div class="slider-head"><h3>Responses</h3><span aria-live="polite" class="pos">4 total</span><div class="slider-btns"><button aria-label="Previous: Responses" class="prev" type="button">←</button><button aria-label="Next: Responses" class="next" type="button">→</button></div></div><div aria-label="Responses" class="track" role="region" tabindex="0">
+<figure class="quote response">
+<blockquote>You can't foresee all the outcomes… But the larger implications of how we may reshape the people using our design along with accurately analyzing systemic feedback loops, are far too complex to predict beforehand… That being said ethically, yes, we owe it to the users, clients, our own moral code to TRY to determine the full extent of impact we could reach through our designs.</blockquote>
+<figcaption><div class="who"><div class="avatar">CB</div><div><strong>Charitaa Bagry</strong><span>Week 3</span></div></div></figcaption>
+</figure>
+<figure class="quote response">
+<blockquote>This talk made me realize that, as designers entering the workforce, we might be the ones who shape what this new way of designing will look like. We are not just designing for the world as it is today, but helping build the way people will interact with technology and with each other in the future.</blockquote>
+<figcaption><div class="who"><div class="avatar">AZ</div><div><strong>Andrea Zeidan</strong><span>Week 7</span></div></div></figcaption>
+</figure>
+<figure class="quote response">
+<blockquote>I fully agree that we always must be aware that design decisions might lead to unintentional consequences and we must do our best to educate ourselves.</blockquote>
+<figcaption><div class="who"><div class="avatar">F</div><div><strong>Felix</strong><span>Week 1</span></div></div></figcaption>
+</figure>
+<figure class="quote response wide">
+<blockquote>I think this shone light on a really important perspective I had not yet considered. A product has 2 value propositions, one from the angle of the consumer as well as from the angle of the investor/business. Like what problem does this solve? How does it make their lives better? Will they see value in the pricing? VS Can we charge more for it/how much are they willing to pay for it? Can it create brand loyalty? Can it differentiate us from our competitors?<br/><br/>I think this also goes into the ethics of designing a bit and what you/who you really want your product to serve.<br/><br/>So, if I release a product, it can be viewed in 3 completely different ways.
         <ul>
-          <li>I think it'll make my life easier and I want it (consumer)</li>
-          <li>We need to catch up to this person and product (competitor)</li>
-          <li>They have something people are willing to pay for and can control pricing (investor)</li>
-        </ul>
+<li>I think it'll make my life easier and I want it (consumer)</li>
+<li>We need to catch up to this person and product (competitor)</li>
+<li>They have something people are willing to pay for and can control pricing (investor)</li>
+</ul>
         There's a lot more to unpack here but I think it definitely made me want to think about this more when I'm designing in the future.</blockquote>
-      <figcaption><div class="who"><div class="avatar">C</div><div><strong>Charitaa</strong><span>Week 7</span></div></div></figcaption>
-    </figure>
-  </div>
+<figcaption><div class="who"><div class="avatar">C</div><div><strong>Charitaa</strong><span>Week 7</span></div></div></figcaption>
+</figure>
+</div></div>
 </section>
-
 </main>
-
 <footer>Project 3 Essay</footer>
+<script>
+(function () {
+  var smooth = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // Essay read-more: without JS the full essay simply shows
+  var essay = document.getElementById('essay-text');
+  var btn = document.querySelector('.read-more');
+  if (essay && btn) {
+    var paras = essay.querySelectorAll('p');
+    function collapsedHeight() {
+      // show the first paragraph plus a peek of the second
+      return paras.length > 1 ? Math.round(paras[1].getBoundingClientRect().top - essay.getBoundingClientRect().top) + 90 : essay.scrollHeight;
+    }
+    function collapse() {
+      essay.classList.add('collapsed');
+      essay.style.maxHeight = collapsedHeight() + 'px';
+      btn.setAttribute('aria-expanded', 'false');
+      btn.textContent = 'Read the full essay';
+    }
+    function expand() {
+      essay.style.maxHeight = essay.scrollHeight + 'px';
+      btn.setAttribute('aria-expanded', 'true');
+      btn.textContent = 'Show less';
+      setTimeout(function () { essay.classList.remove('collapsed'); essay.style.maxHeight = ''; }, smooth ? 400 : 0);
+    }
+    btn.hidden = false;
+    collapse();
+    btn.addEventListener('click', function () {
+      if (btn.getAttribute('aria-expanded') === 'true') {
+        collapse();
+        document.getElementById('essay').scrollIntoView({ behavior: smooth ? 'smooth' : 'auto' });
+      } else {
+        expand();
+      }
+    });
+    window.addEventListener('resize', function () {
+      if (essay.classList.contains('collapsed')) essay.style.maxHeight = collapsedHeight() + 'px';
+    });
+  }
+
+  // Horizontal scroll rows
+  document.querySelectorAll('.slider').forEach(function (s) {
+    var track = s.querySelector('.track'), prev = s.querySelector('.prev'),
+        next = s.querySelector('.next'), pos = s.querySelector('.pos');
+    var cards = track.children;
+    function update() {
+      var left = track.scrollLeft, max = track.scrollWidth - track.clientWidth, idx = 0;
+      for (var i = 0; i < cards.length; i++) {
+        if (cards[i].offsetLeft - track.offsetLeft <= left + 10) idx = i;
+      }
+      if (left >= max - 4) idx = cards.length - 1;
+      pos.textContent = (idx + 1) + ' of ' + cards.length;
+      prev.disabled = left <= 4;
+      next.disabled = left >= max - 4;
+    }
+    function go(dir) {
+      var step = cards[0] ? cards[0].getBoundingClientRect().width + 16 : track.clientWidth;
+      track.scrollBy({ left: dir * step, behavior: smooth ? 'smooth' : 'auto' });
+    }
+    prev.addEventListener('click', function () { go(-1); });
+    next.addEventListener('click', function () { go(1); });
+    track.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowRight') { e.preventDefault(); go(1); }
+      if (e.key === 'ArrowLeft') { e.preventDefault(); go(-1); }
+    });
+    track.addEventListener('scroll', function () { window.requestAnimationFrame(update); }, { passive: true });
+    window.addEventListener('resize', update);
+    update();
+  });
+})();
+</script>
+<script>
+(function () {
+  var header = document.querySelector('header');
+  var ids = ['essay', 'invisible', 'manipulation', 'responsibility'];
+  var secs = ids.map(function (id) { return document.getElementById(id); }).filter(Boolean);
+  var info = secs.map(function (s) {
+    var eb = s.querySelector('.eyebrow'), h = s.querySelector('h2, h1');
+    var isEssay = s.id === 'essay';
+    return { num: isEssay ? '' : (eb ? eb.textContent.trim() : ''), title: isEssay ? 'Essay' : (h ? h.textContent.trim() : s.id) };
+  });
+  var links = {};
+  document.querySelectorAll('nav a[href^="#"]').forEach(function (a) { links[a.getAttribute('href').slice(1)] = a; });
+  var num = header.querySelector('.now-num'), title = header.querySelector('.now-title'),
+      nextEl = header.querySelector('.now-next'), fill = header.querySelector('.now-fill');
+  var current = -1, ticking = false;
+
+  function update() {
+    ticking = false;
+    header.classList.toggle('scrolled', window.scrollY > 240);
+    var line = header.getBoundingClientRect().bottom + 24, idx = 0;
+    secs.forEach(function (s, i) { if (s.getBoundingClientRect().top <= line) idx = i; });
+    // at the very bottom, count the last section as current
+    if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) idx = secs.length - 1;
+
+    var r = secs[idx].getBoundingClientRect();
+    var p = Math.max(0, Math.min(1, (line - r.top) / Math.max(1, r.height - window.innerHeight / 2)));
+    fill.style.width = (p * 100) + '%';
+
+    if (idx === current) return;
+    current = idx;
+    num.textContent = info[idx].num;
+    title.textContent = info[idx].title;
+    nextEl.textContent = info[idx + 1] ? 'Next: ' + info[idx + 1].title : 'Last section';
+    Object.keys(links).forEach(function (id) {
+      var on = id === secs[idx].id;
+      links[id].classList.toggle('active', on);
+      if (on) links[id].setAttribute('aria-current', 'location'); else links[id].removeAttribute('aria-current');
+      if (on) {
+        var nav = links[id].parentNode, a = links[id];
+        if (nav.scrollWidth > nav.clientWidth) nav.scrollLeft = a.offsetLeft - nav.offsetLeft - (nav.clientWidth - a.offsetWidth) / 2;
+      }
+    });
+  }
+  function onScroll() { if (!ticking) { ticking = true; window.requestAnimationFrame(update); } }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll);
+  update();
+})();
+</script>
 <script src="ethics-toggle.js"></script>
 </body>
 </html>
